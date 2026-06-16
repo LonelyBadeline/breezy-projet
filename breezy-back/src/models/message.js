@@ -1,15 +1,14 @@
-const { DataTypes } = require("sequelize");
+const mongoose = require("mongoose");
 
-module.exports = (sequelize) =>
-  sequelize.define(
-    "Message",
-    {
-      id_message: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-      content: { type: DataTypes.STRING(280), allowNull: false },
-      image_url: { type: DataTypes.STRING(255) },
-      video_url: { type: DataTypes.STRING(255) },
-      date_publication: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
-      id_user: { type: DataTypes.INTEGER, allowNull: false },
-    },
-    { tableName: "message", timestamps: false }
-  );
+const messageSchema = new mongoose.Schema(
+  {
+    content: { type: String, required: true, maxlength: 280 },
+    image_url: { type: String, maxlength: 255, default: null },
+    video_url: { type: String, maxlength: 255, default: null },
+    author: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    warn: { type: Number, default: 0 },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Message", messageSchema);
